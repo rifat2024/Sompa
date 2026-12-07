@@ -1,0 +1,199 @@
+
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Image Optimization */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Light Theme - Default */
+:root {
+    color-scheme: light;
+
+    --bg-color: #fff8fb;
+    --text-color: #513b49;
+    --surface-color: #ffffff;
+}
+
+/* Dark Theme */
+html.dark {
+    color-scheme: dark;
+
+    --bg-color: #17111f;
+    --text-color: #fce7f3;
+    --surface-color: #261b30;
+}
+
+/* Global Style */
+body {
+    margin: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease;
+}
+
+
+
+
+.butterfly {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    top: 10%;
+    left: 50%;
+    z-index: 10;
+    pointer-events: none;
+
+    animation: butterfly-fly 6s ease-in-out infinite alternate;
+}
+
+@keyframes butterfly-fly {
+    0% {
+        transform: translate(-150px, 100px) rotate(-20deg);
+    }
+
+    50% {
+        transform: translate(0, -50px) rotate(15deg);
+    }
+
+    100% {
+        transform: translate(150px, -100px) rotate(-15deg);
+    }
+}
+
+
+/* Butterfly Container */
+.butterflies {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Common Butterfly Style */
+.butterflies img {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    opacity: 0.85;
+    animation: butterfly-float 8s ease-in-out infinite alternate;
+}
+
+/* Different Positions */
+.butterflies img:nth-child(1) {
+    top: 10%;
+    left: 5%;
+    --move-x: 150px;
+    --move-y: 180px;
+    animation-duration: 9s;
+}
+
+.butterflies img:nth-child(2) {
+    top: 25%;
+    left: 75%;
+    --move-x: -200px;
+    --move-y: 150px;
+    animation-duration: 12s;
+}
+
+.butterflies img:nth-child(3) {
+    top: 65%;
+    left: 15%;
+    --move-x: 250px;
+    --move-y: -150px;
+    animation-duration: 10s;
+}
+
+.butterflies img:nth-child(4) {
+    top: 80%;
+    left: 80%;
+    --move-x: -250px;
+    --move-y: -180px;
+    animation-duration: 13s;
+}
+
+.butterflies img:nth-child(5) {
+    top: 45%;
+    left: 45%;
+    --move-x: 180px;
+    --move-y: 200px;
+    animation-duration: 11s;
+}
+
+.butterflies img:nth-child(6) {
+    top: 5%;
+    left: 50%;
+    --move-x: -150px;
+    --move-y: 250px;
+    animation-duration: 14s;
+}
+
+.butterflies img:nth-child(7) {
+    top: 55%;
+    left: 90%;
+    --move-x: -300px;
+    --move-y: -100px;
+    animation-duration: 9s;
+}
+
+.butterflies img:nth-child(8) {
+    top: 85%;
+    left: 35%;
+    --move-x: 200px;
+    --move-y: -250px;
+    animation-duration: 12s;
+}
+
+.butterflies img:nth-child(9) {
+    top: 30%;
+    left: 25%;
+    --move-x: 300px;
+    --move-y: 100px;
+    animation-duration: 15s;
+}
+
+.butterflies img:nth-child(10) {
+    top: 70%;
+    left: 65%;
+    --move-x: -180px;
+    --move-y: -200px;
+    animation-duration: 10s;
+}
+
+/* Flying Animation */
+@keyframes butterfly-float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(var(--move-x), var(--move-y)) rotate(25deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(-20deg);
+    }
+}
+
+
+
+
+
